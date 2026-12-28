@@ -1,0 +1,8 @@
+---
+- name: Linux Server Health Assessment
+  hosts: servers
+  become: true
+  gather_facts: true
+
+  roles:
+    - linux_health
