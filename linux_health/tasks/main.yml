@@ -1,44 +1,28 @@
-#SPDX-License-Identifier: MIT-0
 ---
-# tasks file for linux_health 
-
 - name: Display hostname
   debug:
-    msg: "Hostname: {{ ansible_hostname }}"
+    msg: "Hostname: {{ ansible_facts['hostname'] }}"
 
 - name: Display operating system
   debug:
-    msg: "OS: {{ ansible_distribution }} {{ ansible_distribution_version }}"
+    msg: "OS: {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}"
 
 - name: Display kernel version
   debug:
-    msg: "Kernel: {{ ansible_kernel }}"
+    msg: "Kernel: {{ ansible_facts['kernel'] }}"
 
 - name: Display CPU information
   debug:
-    msg: "CPU Cores: {{ ansible_processor_vcpus }}"
+    msg: "CPU Cores: {{ ansible_facts['processor_vcpus'] }}"
 
 - name: Display memory information
   debug:
-    msg: "Total Memory: {{ ansible_memtotal_mb }} MB"
+    msg: "Total Memory: {{ ansible_facts['memtotal_mb'] }} MB"
 
 - name: Display IP address
   debug:
-    msg: "IP Address: {{ ansible_default_ipv4.address | default('Not available') }}"
+    msg: "IP Address: {{ ansible_facts['default_ipv4']['address'] | default('Not available') }}"
 
 - name: Display uptime
   debug:
-    msg: "Uptime: {{ ansible_uptime_seconds }} seconds"
-
-- name: Check filesystem usage
-  command: df -h
-  register: disk_info
-  changed_when: false
-
-- name: Display filesystem information
-  debug:
-    var: disk_info.stdout_lines
-
-- name: Assessment completed
-  debug:
-    msg: "Linux health assessment completed on {{ inventory_hostname }}"
+    msg: "Uptime: {{ ansible_facts['uptime_seconds'] }} seconds"
